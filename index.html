@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ليلة العروسة 👰🏻‍♀️ | Bride to Be</title>
+<meta name="description" content="لعبة ليلة العروسة: أسئلة، تحديات، ولا كلمة، ورسائل للعروسة">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7a1226; --wine2:#9b1b36; --wine-dark:#560b1b;
+  --rose:#fff0f3; --rose2:#ffe0e8; --pink:#f7a8bc; --gold:#c99a3c;
+  --ink:#4a1020; --muted:#8a5563; --card:#fffafb;
+  --shadow:0 18px 45px rgba(122,18,38,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100dvh;
+  background:
+    radial-gradient(700px 420px at 85% -5%, #ffd3de 0, transparent 60%),
+    radial-gradient(650px 420px at 5% 105%, #ffd9e2 0, transparent 60%),
+    linear-gradient(180deg,#fff5f7,#ffe9ef 55%,#fff3f6);
+  overflow-x:hidden;
+}
+.frame{position:fixed;inset:10px;border:2px solid rgba(122,18,38,.55);border-radius:26px;pointer-events:none;z-index:5}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,154,60,.65);border-radius:21px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:rgba(214,80,115,.28);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110dvh) rotate(40deg)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:34px 22px 54px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pillbtn{border:1.5px solid var(--wine);background:rgba(255,255,255,.75);color:var(--wine);
+  border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.pillbtn:active{transform:scale(.96)}
+.hero{text-align:center;padding:14px 0 6px}
+.rings{font-size:30px;letter-spacing:6px}
+h1{font-family:'Amiri',serif;font-size:clamp(44px,11vw,72px);margin:2px 0 0;color:var(--wine);line-height:1.15}
+.en{font-family:'Amiri',serif;font-style:italic;font-size:clamp(22px,6vw,34px);color:var(--gold);margin-top:-4px}
+.sub{color:var(--muted);font-weight:700;margin:10px auto 0;max-width:520px;line-height:1.8}
+.divider{display:flex;align-items:center;gap:12px;margin:22px auto;max-width:420px;color:var(--wine)}
+.divider:before,.divider:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.sec{
+  border:none;cursor:pointer;font-family:inherit;text-align:center;color:#fff;
+  background:linear-gradient(160deg,var(--wine2),var(--wine) 60%,var(--wine-dark));
+  border-radius:24px;padding:22px 10px 18px;box-shadow:var(--shadow);
+  border:1.5px solid rgba(255,215,170,.55);position:relative;overflow:hidden;
+  transition:transform .15s;
+}
+.sec:hover{transform:translateY(-3px)} .sec:active{transform:scale(.97)}
+.sec .ico{font-size:36px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.sec .t{font-size:19px;font-weight:900;display:block;margin-top:6px}
+.sec .d{font-size:12.5px;opacity:.88;font-weight:600;display:block;margin-top:3px;line-height:1.6}
+.sec .left{position:absolute;top:10px;inset-inline-start:12px;background:rgba(255,255,255,.18);
+  border-radius:999px;font-size:11px;font-weight:800;padding:2px 9px}
+.panel{background:rgba(255,250,251,.88);border:1.5px solid #f3c3d0;border-radius:24px;
+  padding:18px;margin-top:20px;box-shadow:0 10px 30px rgba(122,18,38,.10)}
+.panel h2{margin:0 0 4px;font-size:19px;color:var(--wine)}
+.panel p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.7}
+.addrow{display:flex;gap:8px;margin-top:12px}
+.addrow input{flex:1;border:1.5px solid #eda9bc;border-radius:14px;padding:11px 14px;
+  font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fff;min-width:0}
+.addrow input:focus{outline:2px solid var(--pink)}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;
+  padding:12px 24px;font-size:16px;color:#fff;background:linear-gradient(160deg,var(--wine2),var(--wine-dark));
+  box-shadow:0 10px 24px rgba(122,18,38,.30);transition:transform .15s}
+.btn:active{transform:scale(.96)} .btn:disabled{opacity:.45;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--wine);border:1.5px solid var(--wine);box-shadow:none}
+.btn.small{padding:9px 18px;font-size:14px}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:7px;background:var(--rose2);border:1.5px solid #efa9bd;
+  border-radius:999px;padding:5px 6px 5px 12px;font-weight:800;font-size:14px}
+.chip .pts{background:var(--wine);color:#fff;border-radius:999px;min-width:26px;text-align:center;padding:1px 7px;font-size:13px}
+.chip button{border:none;background:transparent;color:var(--wine);font-size:15px;cursor:pointer;padding:0 3px;font-weight:900}
+.empty{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:10px}
+.queen{margin-top:14px;text-align:center;background:linear-gradient(160deg,#fff7e6,#ffe9c4);
+  border:1.5px solid var(--gold);border-radius:18px;padding:12px;font-weight:900;color:#7a5510;display:none}
+.screen{display:none}.screen.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.sechead{text-align:center;margin-top:8px}
+.sechead .ico{font-size:44px}
+.sechead h2{font-family:'Amiri',serif;font-size:clamp(32px,8vw,46px);color:var(--wine);margin:0}
+.sechead p{color:var(--muted);font-weight:700;margin:4px 0 0;line-height:1.8}
+.progress{height:10px;background:#f6ccd7;border-radius:999px;margin:20px auto 6px;max-width:460px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--wine));border-radius:999px;transition:width .4s}
+.progtext{text-align:center;font-size:13px;font-weight:800;color:var(--muted)}
+.stage{perspective:1200px;margin:22px auto;max-width:520px}
+.card3d{position:relative;min-height:330px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,1.4,.4,1)}
+.card3d.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:30px 26px;box-shadow:var(--shadow)}
+.face.back{background:
+  radial-gradient(circle at 50% 38%,rgba(255,255,255,.16),transparent 55%),
+  linear-gradient(160deg,var(--wine2),var(--wine-dark));
+  border:2px solid rgba(255,215,170,.7);color:#ffe9ef;cursor:pointer}
+.face.back .big{font-size:74px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-3deg)}}
+.face.back .tap{font-weight:900;font-size:20px;margin-top:10px}
+.face.back .hint{opacity:.85;font-weight:700;font-size:14px;margin-top:4px}
+.face.front{background:var(--card);border:2px solid #f0b9c9;transform:rotateY(180deg)}
+.face.front:before{content:"";position:absolute;inset:9px;border:1.5px dashed #e8a7ba;border-radius:21px;pointer-events:none}
+.cardno{font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.cardtext{font-size:clamp(23px,6vw,31px);font-weight:900;line-height:1.65;margin:12px 0 4px;color:var(--ink)}
+.cardsub{color:var(--muted);font-weight:700;font-size:15px;line-height:1.8}
+.hiddenword{filter:blur(14px);user-select:none}
+.timer{font-size:34px;font-weight:900;color:var(--wine);margin-top:14px;font-variant-numeric:tabular-nums;display:none}
+.timer.low{color:#d81b3a;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.12)}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.award{display:none;margin-top:18px;text-align:center}
+.award.on{display:block;animation:fade .3s}
+.award h3{color:var(--wine);margin:0 0 10px;font-size:16px}
+.award .players{justify-content:center;margin-top:0}
+.award .chip{cursor:pointer}
+.award .chip:active{transform:scale(.95)}
+.exempt{display:none;margin:14px auto 0}
+.exempt.on{display:block}
+.modal{position:fixed;inset:0;background:rgba(74,16,32,.55);z-index:20;display:none;
+  align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:26px;max-width:520px;width:100%;max-height:85dvh;overflow:auto;
+  padding:26px;border:2px solid #f0b9c9;box-shadow:var(--shadow)}
+.sheet h2{font-family:'Amiri',serif;color:var(--wine);margin:0 0 10px;font-size:30px;text-align:center}
+.sheet li{line-height:2;font-weight:700;color:var(--ink)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:30;
+  background:var(--wine);color:#fff;font-weight:900;padding:12px 24px;border-radius:999px;
+  box-shadow:var(--shadow);transition:transform .35s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.confetti span{position:absolute;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(560deg);opacity:.2}}
+footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:30px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="topbar">
+      <button class="pillbtn" onclick="openRules()">📜 نظام اللعب</button>
+      <button class="pillbtn" onclick="resetGame()">↺ لعبة جديدة</button>
+    </div>
+    <div class="hero">
+      <div class="rings">💍 👰🏻‍♀️ 💍</div>
+      <h1>ليلة العروسة</h1>
+      <div class="en">Bride to Be</div>
+      <p class="sub">سهرة البنات قبل الفرح: أسئلة واعترافات، تحديات مجنونة، تمثيل من غير كلام، ورسائل تفضل ذكرى للعروسة 💗</p>
+    </div>
+    <div class="divider">♥</div>
+    <div class="grid" id="grid"></div>
+
+    <div class="panel">
+      <h2>👑 ملكة السهرة</h2>
+      <p>ضيفوا أسماء البنات، وكل إجابة صح أو تحدي يتنفذ = نقطة. اللي تجمع أكتر نقاط تكسب اللقب!</p>
+      <div class="addrow">
+        <input id="pname" placeholder="اسم اللاعبة…" maxlength="20" onkeydown="if(event.key==='Enter')addPlayer()">
+        <button class="btn small" onclick="addPlayer()">إضافة +</button>
+      </div>
+      <div class="players" id="players"></div>
+      <div class="empty" id="noplayers">لسه ما في لاعبات — ضيفوا الأسماء عشان النقاط تتحسب 🎀</div>
+      <div class="queen" id="queen"></div>
+    </div>
+    <footer>العروسة ليها حق إعفاء واحد من أي تحدي 👰🏻‍♀️<br>العبوا، اضحكوا، وخلو الليلة دي ذكرى ما بتتنسي 💗</footer>
+  </section>
+
+  <!-- SECTION -->
+  <section class="screen" id="play">
+    <div class="topbar">
+      <button class="pillbtn" onclick="goHome()">→ كل الأقسام</button>
+      <button class="pillbtn" onclick="shuffleDeck()">🔀 خلط الكروت</button>
+    </div>
+    <div class="sechead">
+      <div class="ico" id="secIco"></div>
+      <h2 id="secTitle"></h2>
+      <p id="secDesc"></p>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="progtext" id="progText"></div>
+
+    <div class="stage">
+      <div class="card3d" id="card3d">
+        <div class="face back" onclick="drawCard()">
+          <div class="big" id="backIco">💌</div>
+          <div class="tap">اسحبي كارت</div>
+          <div class="hint">اضغطي هنا… وخلّي الحظ يختار ✨</div>
+        </div>
+        <div class="face front">
+          <div class="cardno" id="cardNo"></div>
+          <div class="cardtext" id="cardText"></div>
+          <div class="cardsub" id="cardSub"></div>
+          <div class="timer" id="timer">60</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="cardActions" style="display:none">
+      <button class="btn ghost small" id="timerBtn" onclick="toggleTimer()" style="display:none">⏱️ ابدئي المؤقّت</button>
+      <button class="btn ghost small" id="revealBtn" onclick="toggleReveal()" style="display:none">👁️ إخفاء الكلمة</button>
+      <button class="btn" onclick="nextCard()">الكارت اللي بعده ←</button>
+    </div>
+
+    <div class="award" id="award">
+      <h3>⭐ مين كسبت نقطة الكارت ده؟</h3>
+      <div class="players" id="awardPlayers"></div>
+    </div>
+    <button class="btn ghost small exempt" id="exemptBtn" onclick="useExemption()">👰🏻‍♀️ العروسة تستخدم الإعفاء</button>
+  </section>
+</div>
+
+<div class="modal" id="rules" onclick="if(event.target===this)closeRules()">
+  <div class="sheet">
+    <h2>🎀 نظام اللعب</h2>
+    <ul>
+      <li>كل بنت تختار فقرة من الفقرات الستة.</li>
+      <li>تسحب كارت عشوائي وتنفذ اللي فيه.</li>
+      <li>الإجابة الصحيحة أو تنفيذ التحدي = نقطة ⭐</li>
+      <li>اللي تجمع أكبر نقاط تكسب لقب «ملكة السهرة» 👑</li>
+      <li>في «ولا كلمة!» ممنوع الكلام — تمثيل بس، والمؤقّت 60 ثانية 🤫</li>
+      <li>العروسة ليها حق إعفاء واحد من أي تحدي 👰🏻‍♀️</li>
+    </ul>
+    <div style="text-align:center;margin-top:16px"><button class="btn" onclick="closeRules()">يلا نلعب 💗</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+const SECTIONS=[
+ {id:'questions',ico:'💌',title:'أسئلة واعترافات',short:'أسئلة',desc:'أسئلة مضحكة وجريئة وخفيفة بين العروسة وصاحباتها',cards:[
+  'مين أول واحدة عرفت إن العروسة مرتبطة؟','إيه أغرب موقف حصل للعروسة مع عريسها؟',
+  'مين فيكم ممكن تتجوز قبل الكل؟','إيه أكتر صفة بتحبها العروسة في عريسها؟',
+  'لو العروسة زعلت من عريسها، مين أول واحدة هتكلمها؟','مين أكتر واحدة بتدي نصائح عاطفية وهي محتاجة نصائح؟',
+  'إيه أكتر موقف محرج حصل للعروسة؟','مين تتوقعي تعيط أول واحدة في الفرح؟',
+  'لو العروسة رجعت لأول يوم قابلت فيه عريسها، هتعمل إيه؟','إيه السر اللي محدش يعرفه عن العروسة؟']},
+ {id:'challenges',ico:'🔥',title:'تحديات مجنونة',short:'تحديات',desc:'كل واحدة تسحب كارت وتنفذ التحدي!',timer:60,cards:[
+  'قلدي العروسة وهي بتتكلم مع عريسها.','غني أغنية رومانسية للعروسة.',
+  'اعملي إعلان زواج للعروسة في 30 ثانية.','اتكلمي بصوت طفلة لمدة دقيقة.',
+  'ارقصي رقصة فرح من غير موسيقى.','قولي 5 مميزات في العروسة خلال 10 ثوانٍ.',
+  'مثّلي أول مقابلة بين العروسة وعريسها.','اعملي مشهد غيرة درامي.',
+  'قولي نصيحة زوجية بطريقة كوميدية.','قلدي واحدة من الموجودين والباقي يخمنوا مين.']},
+ {id:'mime',ico:'🤫',title:'ولا كلمة!',short:'ولا كلمة',desc:'ممنوع الكلام أو الإشارة بالكلام… تمثيل فقط! والباقي يخمنوا',timer:60,mime:true,cards:[
+  {t:'شهر العسل',s:'مثّلي السفر'},{t:'فستان الفرح',s:'مثّلي لبس الفستان'},
+  {t:'حماتي',s:'مثّلي مقابلة الحماة'},{t:'الشبكة',s:'مثّلي استلام الدبلة'},
+  {t:'ليلة الدخلة',s:'مثّلي تجهيز غرفة جديدة بطريقة بريئة'},{t:'الكوافير',s:'مثّلي تصفيف الشعر'},
+  {t:'كتب الكتاب',s:'مثّلي عقد القران'},{t:'العريس المتأخر',s:'مثّلي انتظار العريس'}]},
+ {id:'most',ico:'👯',title:'مين أكتر واحدة؟',short:'مين أكتر واحدة؟',desc:'كل البنات يشاوروا على الشخص اللي ينطبق عليه السؤال… في نفس اللحظة!',cards:[
+  'مين أكتر واحدة ممكن تتجوز فجأة؟','مين أكتر واحدة رومانسية؟',
+  'مين أكتر واحدة ممكن تنسى معاد الفرح؟','مين أكتر واحدة بتحب التصوير؟',
+  'مين أكتر واحدة ممكن تعيط في الفرح؟','مين أكتر واحدة ممكن تعمل مشكلة بسبب الغيرة؟',
+  'مين أكتر واحدة ممكن تخطف الأضواء من العروسة؟','مين أكتر واحدة عندها أسرار؟']},
+ {id:'letters',ico:'💗',title:'رسائل للعروسة',short:'رسائل للعروسة',desc:'كل واحدة تسحب ورقة وتكمل الجملة من قلبها',cards:[
+  'أحلى ذكرى ليا معاكي هي…','أكتر حاجة هتوحشني في أيامنا…',
+  'نصيحتي ليكي في حياتك الجديدة…','نفسي أشوفك بعد 10 سنين…',
+  'لو هقولك سر قبل الجواز هيكون…','أوعدك إني هفضل…']},
+ {id:'quiz',ico:'👑',title:'اختبري معلوماتك عن العروسة',short:'اختبري معلوماتك',desc:'البنات يخمنوا إجابة العروسة… والعروسة تقول الصح!',cards:[
+  'لونها المفضل؟','أكتر أكلة بتحبها؟','مين مطربها المفضل؟','إيه أكتر حاجة بتخاف منها؟',
+  'إيه المكان اللي نفسها تسافر له؟','إيه أكتر حاجة بتعصبها؟',
+  'مين الشخص اللي بتلجأ له وقت الزعل؟','إيه أكتر هدية بتحبها؟']}
+];
+
+let state=JSON.parse(localStorage.getItem('brideNight')||'null')||{players:[],exemption:true,seen:{}};
+let cur=null, deck=[], idx=0, flipped=false, timerInt=null, timeLeft=60, revealed=true;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('brideNight',JSON.stringify(state))}
+
+/* floating hearts */
+(()=>{const h=$('hearts');const icons=['♥','♡','✿','❀'];
+ for(let i=0;i<22;i++){const s=document.createElement('span');s.textContent=icons[i%4];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(12+Math.random()*20)+'px';
+  s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*14)+'s';
+  h.appendChild(s)}})();
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(){const c=$('confetti');const icons=['💗','🎀','✨','💍','🌸','👑'];
+ for(let i=0;i<36;i++){const s=document.createElement('span');s.textContent=icons[i%icons.length];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(15+Math.random()*20)+'px';
+  s.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.appendChild(s);
+  setTimeout(()=>s.remove(),3800)}}
+
+/* home */
+function renderGrid(){$('grid').innerHTML=SECTIONS.map(s=>{
+ const left=s.cards.length-(state.seen[s.id]||[]).length;
+ return `<button class="sec" onclick="openSection('${s.id}')">
+  <span class="left">${left} كارت</span><span class="ico">${s.ico}</span>
+  <span class="t">${s.short}</span><span class="d">${s.title!==s.short?s.title+'<br>':''}${s.desc}</span></button>`}).join('')}
+function renderPlayers(){
+ $('players').innerHTML=state.players.map((p,i)=>
+  `<span class="chip">${p.name}<span class="pts">${p.pts} ⭐</span><button onclick="removePlayer(${i})" title="حذف">✕</button></span>`).join('');
+ $('noplayers').style.display=state.players.length?'none':'block';
+ const q=$('queen');
+ if(state.players.length && Math.max(...state.players.map(p=>p.pts))>0){
+  const top=[...state.players].sort((a,b)=>b.pts-a.pts)[0];
+  q.style.display='block';q.textContent=`👑 ملكة السهرة لحد دلوقتي: ${top.name} — ${top.pts} نقطة`;
+ }else q.style.display='none';
+}
+function addPlayer(){const inp=$('pname');const name=inp.value.trim();if(!name)return;
+ if(state.players.some(p=>p.name===name)){toast('الاسم ده موجود أصلًا 🎀');return}
+ state.players.push({name,pts:0});inp.value='';save();renderPlayers();toast(`أهلًا بيكي يا ${name} 💗`)}
+function removePlayer(i){state.players.splice(i,1);save();renderPlayers()}
+
+/* play */
+function openSection(id){cur=SECTIONS.find(s=>s.id===id);
+ $('home').classList.remove('on');$('play').classList.add('on');window.scrollTo(0,0);
+ $('secIco').textContent=cur.ico;$('secTitle').textContent=cur.title;$('secDesc').textContent=cur.desc;
+ $('backIco').textContent=cur.ico;buildDeck();showBack();}
+function buildDeck(){const seen=state.seen[cur.id]||[];
+ deck=cur.cards.map((c,i)=>i).filter(i=>!seen.includes(i));
+ if(!deck.length){state.seen[cur.id]=[];deck=cur.cards.map((c,i)=>i);save();
+  toast('خلصتوا كل كروت القسم ده! بدأنا من جديد 🎉')}
+ deck.sort(()=>Math.random()-.5);idx=0;updateProgress();}
+function shuffleDeck(){buildDeck();showBack();toast('اتخلطت الكروت 🔀')}
+function updateProgress(){const seen=(state.seen[cur.id]||[]).length,total=cur.cards.length;
+ $('progBar').style.width=(seen/total*100)+'%';
+ $('progText').textContent=`اتسحب ${seen} من ${total} كارت في القسم ده`}
+function showBack(){flipped=false;stopTimer();$('card3d').classList.remove('flipped');
+ $('cardActions').style.display='none';$('award').classList.remove('on');
+ $('exemptBtn').classList.remove('on');}
+function drawCard(){if(flipped)return;
+ if(idx>=deck.length){buildDeck()}
+ const ci=deck[idx++];const card=cur.cards[ci];
+ state.seen[cur.id]=[...(state.seen[cur.id]||[]),ci];save();updateProgress();
+ $('cardNo').textContent=`${cur.ico} ${cur.title} — كارت ${state.seen[cur.id].length} من ${cur.cards.length}`;
+ const text=typeof card==='string'?card:card.t, sub=typeof card==='string'?'':card.s;
+ $('cardText').textContent=text;$('cardText').classList.remove('hiddenword');revealed=true;
+ $('cardSub').textContent=sub;
+ $('timerBtn').style.display=cur.timer?'inline-block':'none';
+ $('timer').style.display='none';timeLeft=cur.timer||60;$('timer').textContent=timeLeft;
+ $('timerBtn').textContent='⏱️ ابدئي المؤقّت';
+ $('revealBtn').style.display=cur.mime?'inline-block':'none';
+ $('revealBtn').textContent='👁️ إخفاء الكلمة';
+ flipped=true;$('card3d').classList.add('flipped');
+ setTimeout(()=>{$('cardActions').style.display='flex';renderAward();
+  $('exemptBtn').classList.toggle('on',state.exemption)},380);}
+function nextCard(){showBack();setTimeout(drawCard,420)}
+function renderAward(){const a=$('award');
+ if(!state.players.length){a.classList.remove('on');return}
+ a.classList.add('on');
+ $('awardPlayers').innerHTML=state.players.map((p,i)=>
+  `<span class="chip" onclick="award(${i})">${p.name}<span class="pts">+1 ⭐</span></span>`).join('')}
+function award(i){state.players[i].pts++;save();renderPlayers();confetti();
+ toast(`⭐ نقطة لـ ${state.players[i].name}! مجموعها ${state.players[i].pts}`)}
+function useExemption(){if(!state.exemption)return;state.exemption=false;save();
+ $('exemptBtn').classList.remove('on');confetti();
+ toast('👰🏻‍♀️ العروسة استخدمت إعفاءها الوحيد… عدّت المرة دي!')}
+function toggleReveal(){revealed=!revealed;
+ $('cardText').classList.toggle('hiddenword',!revealed);
+ $('cardSub').style.visibility=revealed?'visible':'hidden';
+ $('revealBtn').textContent=revealed?'👁️ إخفاء الكلمة':'👀 إظهار الكلمة'}
+function toggleTimer(){if(timerInt){stopTimer();$('timerBtn').textContent='⏱️ كمّلي المؤقّت';return}
+ $('timer').style.display='block';$('timerBtn').textContent='⏸️ وقّفي المؤقّت';
+ timerInt=setInterval(()=>{timeLeft--;$('timer').textContent=Math.max(timeLeft,0);
+  $('timer').classList.toggle('low',timeLeft<=10);
+  if(timeLeft<=0){stopTimer();$('timerBtn').textContent='⏱️ ابدئي المؤقّت';timeLeft=cur.timer||60;
+   toast('⏰ خلص الوقت! خمنوا بسرعة ولا النقطة راحت؟')}},1000)}
+function stopTimer(){clearInterval(timerInt);timerInt=null;$('timer').classList.remove('low')}
+function goHome(){stopTimer();$('play').classList.remove('on');$('home').classList.add('on');
+ renderGrid();renderPlayers();window.scrollTo(0,0)}
+function openRules(){$('rules').classList.add('on')}
+function closeRules(){$('rules').classList.remove('on')}
+function resetGame(){if(!confirm('نبدأ لعبة جديدة؟ النقاط والكروت المسحوبة هتتصفر.'))return;
+ state={players:state.players.map(p=>({name:p.name,pts:0})),exemption:true,seen:{}};
+ save();renderGrid();renderPlayers();toast('لعبة جديدة… يلا يا بنات 🎉')}
+
+renderGrid();renderPlayers();
+</script>
+</body>
+</html>
